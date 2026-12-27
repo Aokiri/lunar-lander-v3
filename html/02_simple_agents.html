@@ -8158,7 +8158,8 @@ Every height below 0.1 falls in the same bin of <code>y</code>, so close to the 
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="3.-Training">3. Training<a class="anchor-link" href="#3.-Training">¶</a></h2><p>Each agent trains for 500,000 steps with 5 different seeds. I fix the number of steps and not the number of episodes because an agent that stays longer in the air would get more experience out of the same episodes. Epsilon goes down during the first 400,000 steps and then stays at 0.05.</p>
+<h2 id="3.-Training">3. Training<a class="anchor-link" href="#3.-Training">¶</a></h2><p>Each agent trains for 500,000 steps with 5 different seeds. I count steps and not episodes because an agent that stays longer in the air would get more experience out of the same number of episodes.</p>
+<p>Epsilon goes down little by little during most of the training and stays at its minimum for the last part.</p>
 </div>
 </div>
 </div>
@@ -8258,7 +8259,7 @@ Every height below 0.1 falls in the same bin of <code>y</code>, so close to the 
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The line is the mean of the 5 seeds and the band is one standard deviation. The next table has the last 100,000 steps: first the mean return of each seed, and then the mean, std and sem of those 5 values.</p>
+<p>The line is the mean of the 5 seeds and the band is one standard deviation. The next table only looks at the last part of the training: I take the mean return of each seed, and then the mean, std and sem of those 5 values.</p>
 </div>
 </div>
 </div>
@@ -8347,7 +8348,7 @@ Every height below 0.1 falls in the same bin of <code>y</code>, so close to the 
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>For the Q-table agent I also count the solved episodes (200 points or more) in each block of 100,000 steps, with the episodes of the 5 seeds together.</p>
+<p>For the Q-table agent I also count how many episodes it solves (200 points or more) as the training goes on.</p>
 </div>
 </div>
 </div>
@@ -8442,8 +8443,8 @@ Every height below 0.1 falls in the same bin of <code>y</code>, so close to the 
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The accountant is better than the random agent from the start, but it does not improve with more steps.</p>
-<p>The return of the Q-table agent stops improving after about 300,000 steps, but the share of solved episodes keeps growing, from 0.1% to 6.7%. It has started to land, although most of its episodes still end far from the 200 points.</p>
+<p>The accountant is better than the random agent from the start, but it doesn't improve with more steps.</p>
+<p>The return of the Q-table agent stops improving a bit after the middle of the training, but it solves more and more episodes. So it has started to land, although most of its episodes still end far from the 200 points.</p>
 </div>
 </div>
 </div>
@@ -8454,8 +8455,8 @@ Every height below 0.1 falls in the same bin of <code>y</code>, so close to the 
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="4.-Evaluation-without-exploration">4. Evaluation without exploration<a class="anchor-link" href="#4.-Evaluation-without-exploration">¶</a></h2><p>Each trained agent now plays the same 100 new episodes. The tables no longer change and the Q-table agent always takes its best action, without random ones.</p>
-<p>I measure the return, the share of solved episodes and the discounted return, where a reward $t$ steps after the start is multiplied by $0.99^t$. That is the quantity Q-learning tries to maximize.</p>
+<h2 id="4.-Evaluation-without-exploration">4. Evaluation without exploration<a class="anchor-link" href="#4.-Evaluation-without-exploration">¶</a></h2><p>Now each trained agent plays the same 100 new episodes. The tables don't change anymore and the Q-table agent always takes its best action, without random ones.</p>
+<p>I also measure the discounted return, where a reward counts less the later it arrives. This is what Q-learning tries to maximize.</p>
 </div>
 </div>
 </div>
@@ -8597,9 +8598,9 @@ Every height below 0.1 falls in the same bin of <code>y</code>, so close to the 
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The Q-table agent is still the best of the three and the only one that solves episodes, 3.4% of them.</p>
-<p>Both agents with a table do worse here than at the end of training: $-88.8$ against $-58.4$ for the Q-table and $-254.6$ against $-149.5$ for the accountant. During training, an action that goes wrong loses value and the agent changes to another one. With a fixed table it repeats the same action every time it comes back to that state, and the accountant ends up below the random agent.</p>
-<p>In discounted return the accountant and the random agent are tied. The accountant's episodes are longer, so its crash comes later and counts less.</p>
+<p>The Q-table agent is still the best of the three and the only one that solves some episodes.</p>
+<p>Both agents with a table do worse here than while they were training. During training, an action that goes wrong loses value and the agent changes to another one. With a fixed table it repeats the same action every time it comes back to that state, and that's why the accountant ends up even below the random agent.</p>
+<p>In discounted return the accountant and the random agent are tied. The accountant takes longer to crash, so its crash counts less.</p>
 </div>
 </div>
 </div>
@@ -8610,7 +8611,7 @@ Every height below 0.1 falls in the same bin of <code>y</code>, so close to the 
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The next two episodes are from the Q-table seed with the highest mean return: the one in the middle of its 100 returns and the best one.</p>
+<p>Here are two episodes of the best Q-table seed: one from the middle of its results and the best one.</p>
 </div>
 </div>
 </div>
@@ -8682,10 +8683,10 @@ Every height below 0.1 falls in the same bin of <code>y</code>, so close to the 
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="5.-Summary">5. Summary<a class="anchor-link" href="#5.-Summary">¶</a></h2><ol>
-<li>With 6 bins per continuous value the Q-table has 746,496 entries, and a whole landing of the heuristic goes through only 30 states (section 1).</li>
-<li>The accountant only adds up immediate rewards. Q-learning passes the value of the landing back to the steps before it (section 2).</li>
-<li>After 500,000 training steps the Q-table agent has the highest mean return, $-58.4$, against $-149.5$ for the accountant and $-182.1$ for the random agent (section 3).</li>
-<li>Without exploration and with a fixed table, the Q-table agent gets $-88.8$ and solves 3.4% of the episodes, still far from the 200 points (section 4).</li>
+<li>The Q-table is huge, but a whole landing goes through only a few of its states (section 1).</li>
+<li>The accountant only adds up immediate rewards, while Q-learning passes the value of the landing back to the steps before it (section 2).</li>
+<li>The Q-table agent is the only one of the three that keeps learning during the training (section 3).</li>
+<li>Without exploration it still beats the other two, but it only solves 3.4% of the episodes (section 4).</li>
 </ol>
 </div>
 </div>
