@@ -51,9 +51,12 @@ class AccountantAgent:
 class QTableAgent:
     """Q-learning with an epsilon-greedy policy."""
 
-    def __init__(self, state_shape: tuple[int, ...], n_actions: int, decay_steps: int, seed: int) -> None:
+    def __init__(self, state_shape: tuple[int, ...], n_actions: int, decay_steps: int, seed: int,
+                 alpha: float = ALPHA, gamma: float = GAMMA) -> None:
         self._q = np.zeros(state_shape + (n_actions,))
         self._n_actions = n_actions
+        self._alpha = alpha
+        self._gamma = gamma
         self._epsilon = EPSILON_START
         # Epsilon goes down in a straight line and reaches EPSILON_END after decay_steps updates
         self._epsilon_step = (EPSILON_START - EPSILON_END) / decay_steps
@@ -73,6 +76,6 @@ class QTableAgent:
         target = reward
         # After a crash or a landing there is no next state, so there is no future reward to add
         if not terminated:
-            target += GAMMA * self._q[next_state].max()
-        self._q[state][action] += ALPHA * (target - self._q[state][action])
+            target += self._gamma * self._q[next_state].max()
+        self._q[state][action] += self._alpha * (target - self._q[state][action])
         self._epsilon = max(EPSILON_END, self._epsilon - self._epsilon_step)

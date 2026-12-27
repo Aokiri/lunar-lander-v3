@@ -10,6 +10,8 @@ from src.episodes import play_episode
 
 # Reset seeds of the evaluation episodes, different from the seeds 0 to 4 used in training
 EVAL_SEEDS = range(10_000, 10_100)
+# Used once, for the final comparison: these episodes play no part in choosing the parameters
+TEST_SEEDS = range(20_000, 20_100)
 
 
 def greedy_policy(table: np.ndarray, discretizer: Discretizer) -> Callable[[np.ndarray], int]:
